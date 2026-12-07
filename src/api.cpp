@@ -291,7 +291,7 @@ void MrsUavPx4Api::initialize(const rclcpp::Node::SharedPtr &node, std::shared_p
   last_mavros_state_time_ = rclcpp::Time(0, 0, clock_->get_clock_type());
   connected_since_        = rclcpp::Time(0, 0, clock_->get_clock_type());
 
-  error_publisher_ = std::make_shared<mrs_lib::errorgraph::ErrorPublisher>(node_, clock_, "HwApiManager", "Px4Api");
+  error_publisher_ = common_handlers->error_publisher->createComponent("Px4Api");
 
   // | ------------------- loading parameters ------------------- |
 
