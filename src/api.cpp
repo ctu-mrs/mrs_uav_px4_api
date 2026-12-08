@@ -291,7 +291,7 @@ void MrsUavPx4Api::initialize(const rclcpp::Node::SharedPtr &node, std::shared_p
   last_mavros_state_time_ = rclcpp::Time(0, 0, clock_->get_clock_type());
   connected_since_        = rclcpp::Time(0, 0, clock_->get_clock_type());
 
-  error_publisher_ = common_handlers->error_publisher->createComponent("Px4Api");
+  error_publisher_ = common_handlers->error_publisher->createComponent("main");
 
   // | ------------------- loading parameters ------------------- |
 
@@ -957,12 +957,6 @@ void MrsUavPx4Api::timeoutMavrosState(void) {
     return;
   }
 
-  // the same text in the log and in the errorgraph
-  const auto report = [this](const std::string &text) {
-    RCLCPP_WARN_THROTTLE(node_->get_logger(), *clock_, 1000, "%s", text.c_str());
-    error_publisher_->addGeneralError(error_type_t::not_receiving_mavros_state, text);
-  };
-
   auto last_mavros_state_time = mrs_lib::get_mutexed(mutex_last_mavros_state_time_, last_mavros_state_time_);
 
   // before the first connected state the start of the main timer is the reference
@@ -971,7 +965,8 @@ void MrsUavPx4Api::timeoutMavrosState(void) {
     if ((clock_->now() - topics_since_).seconds() > _mavros_state_timeout_) {
       // Mavros publishes a disconnected state at its start
       if (sh_mavros_state_.hasMsg()) {
-        report("FCU is not connected");
+        // only logged, HwApiManager reports the disconnected FCU in the errorgraph
+        RCLCPP_WARN_THROTTLE(node_->get_logger(), *clock_, 1000, "FCU is not connected");
       } else {
         RCLCPP_WARN_THROTTLE(node_->get_logger(), *clock_, 1000, "No Mavros state (Mavros not running)");
         error_publisher_->addWaitingForTopicError(sh_mavros_state_.topicName(), mavros_node_id_);
@@ -1026,7 +1021,8 @@ void MrsUavPx4Api::timeoutMavrosState(void) {
   // connected_ is set false by the timeout above or by Mavros reporting connected=false
   if (!connected_) {
 
-    report("FCU is not connected");
+    // only logged, HwApiManager reports the disconnected FCU in the errorgraph
+    RCLCPP_WARN_THROTTLE(node_->get_logger(), *clock_, 1000, "FCU is not connected");
 
   } else if (!_simulation_ && time.seconds() > _mavros_state_warning_delay_) {
 
