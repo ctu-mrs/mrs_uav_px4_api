@@ -51,6 +51,14 @@
 # ftp
 # None
 
+# px4_events (mavros_px4_events): decodes the PX4 events logged by sys_status as raw "EVENT <id> with args ..."
+# auto mode downloads the event metadata from the FCU over ftp and caches it in $HOME/.cache/mavros/px4_events
+/**/px4_events:
+  ros__parameters:
+    event_decoding_mode: "auto"             # auto (from the FCU), local (event_metadata_file), disabled
+    event_metadata_download_delay: 30.0     # s after the FCU connects before the ftp download (a cache hit needs no download)
+    event_metadata_cache_enabled: true
+
 # global_position
 /**/global_position:
   ros__parameters:
