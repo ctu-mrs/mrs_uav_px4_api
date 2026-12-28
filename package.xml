@@ -18,28 +18,27 @@
 
   <depend>rclcpp</depend>
   <depend>rclcpp_components</depend>
-  <depend>rclcpp_lifecycle</depend>
-  <depend>launch</depend>
-  <depend>launch_ros</depend>
-  <exec_depend>rclpy</exec_depend>
   <depend>pluginlib</depend>
-  <depend>builtin_interfaces</depend>
 
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
   <depend>std_msgs</depend>
   <depend>std_srvs</depend>
-  <depend>geometry_msgs</depend>
-  <depend>tf2_ros</depend>
-  <depend>nav_msgs</depend>
 
   <depend>mrs_lib</depend>
   <depend>mrs_msgs</depend>
   <depend>mrs_uav_hw_api</depend>
 
   <depend>mavros</depend>
-  <depend>mavros_extras</depend>
   <depend>mavros_msgs</depend>
 
-  <depend>mrs-geographiclib-datasets</depend>
+  <!-- Runtime only: launch files, MAVROS plugins, geoid data -->
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>mavros_extras</exec_depend>
+  <exec_depend>mrs-geographiclib-datasets</exec_depend>
 
   <!-- Linters -->
   <test_depend>ament_cmake_clang_format</test_depend>
