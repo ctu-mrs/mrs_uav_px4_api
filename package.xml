@@ -38,6 +38,7 @@
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>mavros_extras</exec_depend>
+  <exec_depend>mavros_px4_events</exec_depend>
   <exec_depend>mrs-geographiclib-datasets</exec_depend>
 
   <!-- Linters -->
